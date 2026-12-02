@@ -312,7 +312,8 @@ B: penalty ratio (e-bike effect divided by classic effect). 1 means e-bikes do n
 
 \subsection{Distance: e-bikes help more on long trips in heat, less in rain and cold}\label{sec:f4}
 \headline{In rain and cold, the e-bike advantage gets smaller as trips get longer. In heat, it gets
-bigger. Long trips are not just a different type of trip: holding trip type fixed gives the same result.}
+bigger. Long trips are not just a different type of trip: holding trip type fixed gives nearly the same
+result.}
 
 If e-bikes help because they save effort, they should help most on long trips. We test this with five
 distance groups (Figure~\ref{fig:distance}). In each group, we compare e-bike and classic trips of the
@@ -330,53 +331,66 @@ trips a little shorter: members' trips are 2--3.5\% shorter on rain days.
 \includegraphics[width=\linewidth]{final/fig_distance_bands.png}
 \caption{E-bike advantage by trip distance. E-bike and classic trips of the same length are compared on
 the same day. Shading: 95\% range. Under each group: its share of trips. Dashed line: the 2\,km split
-used in Table~\ref{tab:distance}.}
+used in Checkpoint 3 and in Appendix Table~\ref{tab:stress}.}
 \label{fig:distance}
 \end{figure}
 
 \textbf{Is it the distance or the trip type?} Long trips are more often commutes, and commutes have the
 smallest e-bike advantage (Section~\ref{sec:f3}). So the shrinking curve in rain might come from
-\emph{which} trips are long, not from distance itself. We check this in two ways, using short ($<$2\,km)
-and long trips (Table~\ref{tab:distance}):
+\emph{which} trips are long, not from distance itself. We check this with the hourly model of
+Section~\ref{sec:f3}, now with all five distance groups (Figure~\ref{fig:fixedmix},
+Table~\ref{tab:distance}). It compares rainy and dry hours on the same day, so its numbers differ a
+little from the daily ones above.
 \begin{itemize}
-\item \emph{Within each purpose group.} Long trips have a smaller e-bike advantage in all three groups.
-\item \emph{Same trip mix.} We give short and long trips the same mix of trip types, so they differ only
-in distance. The e-bike advantage still drops by 3.2 points [2.0, 4.4], almost the same as the 3.4 points
-without this control. Trip mix explains only about 0.2 points.
+\item \emph{Same trip mix.} We give every distance group the same mix of trip types, so the groups
+differ only in distance. For members, the e-bike advantage still falls from 9.6\% under 1\,km to 3.6\%
+over 5\,km. The drop is 5.4\% [2.2, 8.6], against 6.5\% [3.6, 9.2] when each group keeps its own mix.
+Trip mix explains only about 1 point of it.
+\item \emph{Within each purpose group.} The advantage also falls inside each group: by 8.7\% on leisure
+trips and 5.6\% at midday or night. On commutes it falls by 3.8\%, but the range [$-9.7$, 2.3]
+includes zero.
 \end{itemize}
-The penalty ratio rises from 0.75 on short trips to 0.89 on long ones in every group. So e-bikes remove
-the same share across trip purposes, but not across distances.
+Most of the drop comes between the first two groups (under 1\,km and 1--2\,km). After that the curve is
+flatter and less even. The penalty ratio rises from 0.69 under 1\,km to 0.92 over 5\,km (same trip mix).
+So e-bikes remove the same share across trip purposes, but not across distances.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{final/fig_distance_fixed_mix.png}
+\caption{E-bike advantage in rainy hours by trip distance, hourly model. A: solid lines give every
+distance group the same mix of trip types; dashed lines keep each group's own mix. B: members, within
+each purpose group. Shading: 95\% range.}
+\label{fig:fixedmix}
+\end{figure}
 
 \begin{table}[h]
 \centering\small
-\caption{Members, rainy vs.\ dry hours: e-bike advantage and penalty ratio on short and long trips.
-``Same trip mix'' gives short and long trips the same mix of trip types.}\label{tab:distance}
-\begin{tabular}{@{}lccccc@{}}
+\caption{Members, rainy vs.\ dry hours: e-bike advantage (\%) in each distance group. ``Same trip mix''
+gives every group the same mix of trip types. ``Over 5 vs.\ under 1'' is a percent change, so it is not
+exactly the gap between the two columns. ``Per step'': average change from one group to the next.
+95\% ranges in brackets.}\label{tab:distance}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-& \multicolumn{3}{c}{E-bike advantage (\%)} & \multicolumn{2}{c}{Penalty ratio} \\
-\cmidrule(lr){2-4}\cmidrule(l){5-6}
-& $<$2\,km & $\geq$2\,km & Difference & $<$2\,km & $\geq$2\,km \\
+& $<$1\,km & 1--2 & 2--3 & 3--5 & $\geq$5 & Over 5 vs.\ under 1 & Per step \\
 \midrule
-Commute & +4.2 & +2.7 & $-1.5$ [$-3.4$, 0.5] & 0.78 & 0.89 \\
-Midday or night & +10.1 & +5.0 & $-4.6$ [$-6.3$, $-2.9$] & 0.74 & 0.89 \\
-Leisure & +9.4 & +5.3 & $-3.8$ [$-6.3$, $-1.2$] & 0.76 & 0.89 \\
+Commute & +4.9 & +3.7 & +2.8 & +4.4 & +0.9 & $-3.8$ [$-9.7$, 2.3] & $-0.7$ [$-2.0$, 0.6] \\
+Midday or night & +12.9 & +7.5 & +6.8 & +4.9 & +6.6 & $-5.6$ [$-9.4$, $-1.5$] & $-1.4$ [$-2.3$, $-0.5$] \\
+Leisure & +12.4 & +7.2 & +6.5 & +6.6 & +2.7 & $-8.7$ [$-14.7$, $-2.2$] & $-1.8$ [$-3.3$, $-0.4$] \\
 \midrule
-All, same trip mix & +7.6 & +4.1 & $-3.2$ [$-4.4$, $-2.0$] & 0.75 & 0.89 \\
-All, each group's own mix & +7.8 & +4.2 & $-3.4$ [$-4.5$, $-2.2$] & 0.75 & 0.89 \\
+All, same trip mix & +9.6 & +5.9 & +5.2 & +5.0 & +3.6 & $-5.4$ [$-8.6$, $-2.2$] & $-1.2$ [$-1.9$, $-0.5$] \\
+All, each group's own mix & +10.0 & +6.0 & +5.2 & +5.0 & +2.9 & $-6.5$ [$-9.2$, $-3.6$] & $-1.4$ [$-2.1$, $-0.8$] \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\todo{Run \texttt{make final} (\texttt{scripts/final\_distance\_fixed\_mix.py}, already written and
-tested) to repeat the ``same trip mix'' check with all five distance groups. We will replace
-Table~\ref{tab:distance} with that result and add its figure.}
 
 \textbf{Why would e-bikes help less on long rainy trips?} We cannot tell yet. Two explanations fit.
 \emph{Availability}: on short trips people take whatever bike is there, and in quiet rainy hours that is
 more often an e-bike. \emph{Price}: e-bikes are charged by the minute, and rain slows riders down, so a
 long e-bike trip costs more in rain. Also, holding the trip mix fixed does not hold the route fixed.
 The result holds for members in other settings (Appendix Table~\ref{tab:stress}). For casual riders it
-is not stable, so we base this finding on members.
+is not stable. Few of them take a classic bike over 5\,km in the rain, and in that group the
+advantage jumps to 13.6\% [6.2, 21.5]. So we base this finding on members.
 
 \subsection{More e-bikes have not made the system less sensitive to rain}\label{sec:f5}
 \headline{E-bikes are less sensitive to rain, but the system as a whole is not. The rise in e-bikes
