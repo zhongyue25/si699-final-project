@@ -3,9 +3,10 @@ PYTHON ?= .venv/bin/python
 .PHONY: all download parquet weather clean-trips tables eda \
 	panel finding1 finding2 finding3 rain-intensity availability checkpoint1 \
 	weather-hourly hourly-panel sample-checks finding4 distance checkpoint2 \
-	purpose-ebike hourly-distance purpose-distance checkpoint3
+	purpose-ebike hourly-distance purpose-distance checkpoint3 \
+	final distance-bands-figure distance-fixed-mix
 
-all: download parquet weather clean-trips tables eda checkpoint1 checkpoint2 checkpoint3
+all: download parquet weather clean-trips tables eda checkpoint1 checkpoint2 checkpoint3 final
 
 download:
 	$(PYTHON) scripts/download_data.py
@@ -78,3 +79,12 @@ hourly-distance:
 purpose-distance: weather-hourly hourly-distance
 	$(PYTHON) scripts/cp3_purpose_distance.py
 	$(PYTHON) scripts/cp3_purpose_distance.py --stress
+
+# Final report: five distance bands, with and without trip type held fixed (needs checkpoint2/3 tables)
+final: distance-bands-figure distance-fixed-mix
+
+distance-bands-figure:
+	$(PYTHON) scripts/final_distance_bands_figure.py
+
+distance-fixed-mix: weather-hourly hourly-distance
+	$(PYTHON) scripts/final_distance_fixed_mix.py
