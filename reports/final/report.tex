@@ -16,7 +16,6 @@
 \titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
 \setlist{itemsep=1pt,topsep=2pt}
 \graphicspath{{../../figures/}}
-\newcommand{\todo}[1]{\par\smallskip\noindent\colorbox{orange!15}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{TODO for final:} #1}}\par\smallskip}
 \newcommand{\headline}[1]{\noindent\textbf{#1}\par\smallskip}
 
 \title{\vspace{-1.5em}Weather, E-bikes, and Citi Bike Ridership in New York City\\[2pt]
@@ -30,35 +29,32 @@
 
 \begin{abstract}
 \noindent
-People ride shared bikes less when it rains or when it is very hot or cold. E-bikes need less effort,
-so they might soften this drop. We test this with all 90 million Citi Bike trips in New York City in
-2024 and 2025, matched to weather from Central Park. We find four things. (1) E-bike trips drop less
-than classic-bike trips in cold and hot weather, as an earlier study found for 2023. (2) E-bike trips
-also drop less in rain. Casual riders cut more trips in rain than members, but only for trips they can
-skip, not for commutes. (3) The purpose of a trip decides how much rain cuts it. E-bikes then remove
-about 15\% of that cut, whatever the purpose. (4) On hot days, e-bikes help more on long trips. In rain
-and cold, they help less on long trips. Finally, the system as a whole has not become less sensitive to
+People ride shared bikes less in rain, cold and heat. E-bikes take less effort, so they might soften
+this drop. We test this with all 90 million Citi Bike trips in New York City in 2024 and 2025, matched
+to weather from Central Park. (1) E-bike trips drop less than classic-bike trips in cold and heat, as an
+earlier study found for 2023. (2) They also drop less in rain. Casual riders cut more trips in rain than
+members, but only trips they can skip, not commutes. (3) Trip purpose decides how much rain cuts a trip.
+E-bikes then remove about 15\% of that cut, whatever the purpose. (4) In heat, e-bikes help more on long
+trips. In rain and cold, they help less. (5) The system as a whole has not become less sensitive to
 rain, even though the share of e-bikes keeps growing.
 \end{abstract}
 
 % =====================================================================================================
 \section{Questions and answers at a glance}
 
-Bike share depends on the weather more than most ways of getting around. A rainy hour removes about a
-quarter of Citi Bike trips. E-bikes now carry more than two thirds of trips. They need less effort, so
-they could make riders less sensitive to bad weather. Zheng et al.\ (2025) found this for hot and cold
-days in 2023. We ask three questions:
+A rainy hour removes about a quarter of Citi Bike trips. E-bikes now carry more than two thirds of
+trips. They take less effort, so they could make riders less sensitive to bad weather. Zheng et al.\
+(2025) found this for hot and cold days in 2023. We ask three questions:
 
 \begin{enumerate}[label=\textbf{RQ\arabic*.},leftmargin=3.2em]
 \item Do e-bikes soften the effect of temperature and rain in 2024--25?
-\item Why does rain cut some trips more than others? We look at two things: the \emph{purpose} of a
-trip (can it be skipped?) and the \emph{effort} it takes (bike type and distance).
+\item Why does rain cut some trips more than others? We look at the \emph{purpose} of a trip (can it be
+skipped?) and the \emph{effort} it takes (bike type and distance).
 \item Has the growing number of e-bikes made the whole system less sensitive to weather?
 \end{enumerate}
 
-\noindent Table~\ref{tab:glance} gives our answers first. Section~\ref{sec:data} describes the data,
-Section~\ref{sec:approach} explains how we compare trips, and Section~\ref{sec:findings} shows the
-evidence for each answer.
+\noindent Table~\ref{tab:glance} gives our answers. Section~\ref{sec:data} describes the data,
+Section~\ref{sec:approach} the method, and Section~\ref{sec:findings} the evidence.
 
 \begin{table}[h]
 \centering\small
@@ -86,28 +82,27 @@ RQ3: whole system & No. The extra e-bikes lowered the rain effect by only 0.15 p
 \section{Data}\label{sec:data}
 
 \subsection{Sources}
-\textbf{Trips.} Citi Bike publishes every rental as monthly files (Lyft, n.d.). A record is created
-each time a bike is taken out and returned, so we have every trip, not a sample. Each record has the
-start and end time, the start and end station, the bike type (classic or electric), and the rider type
-(\emph{member} with a yearly plan, or \emph{casual}). There is no rider ID, so we can count trips but
-not people. We use all New York City files for 2024 and 2025: 90,074,577 rows.
+\textbf{Trips.} Citi Bike publishes every rental in monthly files (Lyft, n.d.). So we have every trip,
+not a sample. Each record has the start and end time and station, the bike type (classic or electric),
+and the rider type (\emph{member} with a yearly plan, or \emph{casual}). There is no rider ID, so we
+count trips, not people. We use all New York City files for 2024 and 2025: 90,074,577 rows.
 
 \textbf{Weather.} All weather data come from NOAA's station in Central Park. The daily record (Menne et
 al., 2012a, 2012b) gives the high temperature, rain and snow for each of the 731 days. The hourly record
-(NOAA NCEI, n.d.) tells us in which hours it rained, and whether it was rain or snow.
+(NOAA NCEI, n.d.) tells us which hours had rain or snow.
 
-\textbf{Map.} We use the MTA's official map of Manhattan's business district (south of 60th Street) to
-tell which trips go into or out of the business district.
+\textbf{Map.} The MTA's map of Manhattan's business district (south of 60th Street) tells us which trips
+go into or out of the business district.
 
 \subsection{Cleaning}
 We removed 89,012 trips (0.1\%). Most had no start station, used a repair or test station, or started
-in New Jersey. Others lasted 0 seconds or less, which happens when clocks go back in November. The rest
-lasted over 24 hours; almost all of these are bikes that were never returned. We also fixed
-station IDs that were written in different ways, such as \texttt{7756.1} and \texttt{7756.10}. Appendix
-Table~\ref{tab:cleaning} lists every step.
+in New Jersey. Some lasted 0 seconds or less, which happens when clocks go back in November. The rest
+lasted over 24 hours, mostly bikes that were never returned. We also merged station IDs written in
+different ways, such as \texttt{7756.1} and \texttt{7756.10}. Appendix Table~\ref{tab:cleaning} lists
+every step.
 
 \subsection{What the data look like}
-Table~\ref{tab:data} summarizes the clean data. Three facts shape our analysis.
+Table~\ref{tab:data} summarizes the clean data. Three facts shape our method.
 
 \begin{table}[h]
 \centering\small
@@ -125,18 +120,17 @@ Tuesday, 20 May 2025 \\
 \end{tabular}
 \end{table}
 
-\emph{Rider type is not the same as trip purpose.} On weekdays, members have two peaks, at 8 am and
-5--6 pm, which look like commuting. Casual riders have one peak in the afternoon
-(Figure~\ref{fig:hourly}). But some casual riders commute and some members ride for fun. So we define
-trip purpose by when and where a trip happens, not by rider type.
-
-\emph{The system changed during these two years.} The e-bike share rose from 64\% to 73\%, and 393
-stations were not open the whole time. We do not want these changes to look like weather effects. So we
-use only the 1,897 stations open all 24 months, and we compare trips on the same day whenever we can.
-
-\emph{We see the bike a rider took, not the bike they wanted.} If no e-bike is at the station, a rider
-who wanted one takes a classic bike. On quiet rainy days, e-bikes are easier to find. This could make
-e-bikes look more popular in rain than they are. We check this in Section~\ref{sec:f2}.
+\begin{itemize}
+\item \emph{Rider type is not trip purpose.} On weekdays, members peak at 8 am and 5--6 pm, like
+commuters. Casual riders peak in the afternoon (Figure~\ref{fig:hourly}). But some casual riders commute
+and some members ride for fun. So we define purpose by when and where a trip happens.
+\item \emph{The system changed.} The e-bike share rose from 64\% to 73\%, and 393 stations were not
+open the whole time. So we use only the 1,897 stations open all 24 months, and we compare trips on the
+same day where we can.
+\item \emph{We see the bike taken, not the bike wanted.} If no e-bike is at the station, a rider who
+wanted one takes a classic bike. E-bikes are easier to find on quiet rainy days. This could make them
+look more popular in rain than they are. We check this in Section~\ref{sec:f2}.
+\end{itemize}
 
 \begin{figure}[h]
 \centering
@@ -148,38 +142,34 @@ e-bikes look more popular in rain than they are. We check this in Section~\ref{s
 % =====================================================================================================
 \section{How we compare trips}\label{sec:approach}
 
-\textbf{What we count.} We count trips started. We count them per station per day (Findings 1, 2 and 5)
-or per hour for each group of trips, such as ``members on e-bikes on weekday mornings'' (Findings 2--4).
+\textbf{What we count.} Trips started, per station per day (Findings 1, 2 and 5), or per hour for each
+group of trips, such as ``members on e-bikes on weekday mornings'' (Findings 2--4).
 
 \textbf{The model.} We use Poisson regression, a standard model for counts (Santos Silva and Tenreyro,
-2006). A result like ``rain: $-17\%$'' means that, with everything else in the model the same, there are
-17\% fewer trips when it rains. We do not use the common shortcut of taking $\log(\text{trips}+1)$. Many
-of our counts are zero, and this shortcut gives answers that depend on the units of the count (Chen and
-Roth, 2024). In our data it even flips the cold-weather result.
+2006). ``Rain: $-17\%$'' means 17\% fewer trips when it rains, all else equal. We do not use
+$\log(\text{trips}+1)$. Many counts are zero, and this shortcut gives answers that depend on the units
+(Chen and Roth, 2024). In our data it even flips the cold-weather result.
 
-\textbf{Comparing within the same day.} Holidays, events, the season and the size of the fleet all change
-how many people ride. To remove these, we compare trips within the same day. For example, we compare
-e-bike trips with classic trips on the same day, or rainy hours with dry hours on the same day.
-Everything that is the same for the whole day then cancels out.
+\textbf{Same-day comparisons.} Holidays, events, the season and the fleet size all change how many
+people ride. So we compare within the same day: e-bike with classic trips, or rainy with dry hours.
+Anything shared by the whole day cancels out.
 
-\textbf{Trip purpose and effort.} Rain can change a trip in two ways. It can stop the trip from
-happening, which depends on whether the trip can be skipped (its \emph{purpose}). Or it can make the
-trip harder, which depends on the bike and the distance (its \emph{effort}). We put trips into three
-purpose groups:
+\textbf{Purpose and effort.} Rain can stop a trip. That depends on whether the trip can be skipped (its
+\emph{purpose}). Rain can also make a trip harder. That depends on the bike and the distance (its
+\emph{effort}). We use three purpose groups:
 \begin{itemize}
-\item \emph{Commute}: weekdays, 7--10 am and 4--8 pm. These are hard to skip.
-\item \emph{Leisure}: weekend and holiday daytime trips, and trips that return to the same station.
-These are easy to skip.
-\item \emph{Midday or night}: all other trips. Their purpose is unclear.
+\item \emph{Commute}: weekdays, 7--10 am and 4--8 pm. Hard to skip.
+\item \emph{Leisure}: weekend and holiday daytime, and trips that return to the same station. Easy to
+skip.
+\item \emph{Midday or night}: all other trips. Purpose unclear.
 \end{itemize}
 
-\textbf{A fair way to compare bike types.} Suppose e-bikes always remove 15\% of the rain cut. Then the
-gap between e-bikes and classic bikes, in percentage points, will still look bigger where rain cuts more
-trips. So we also report the \emph{penalty ratio}: e-bike rain effect divided by classic rain effect. A
-ratio of 1 means e-bikes do not help. A ratio of 0.85 means e-bikes remove 15\% of the cut.
+\textbf{Penalty ratio.} Suppose e-bikes always remove 15\% of the rain cut. The gap in percentage points
+still looks bigger where rain cuts more trips. So we also report the \emph{penalty ratio}: the e-bike
+rain effect divided by the classic one. A ratio of 1 means e-bikes do not help. A ratio of 0.85 means
+they remove 15\% of the cut.
 
-\textbf{Our choices and why.} Table~\ref{tab:choices} lists each setting we chose, the reason, and how
-we checked that it does not change our results.
+\textbf{Settings.} Table~\ref{tab:choices} lists each setting, why we chose it, and how we checked it.
 
 \begin{table}[h]
 \centering\small
@@ -191,14 +181,14 @@ Setting & Why & Check \\
 \midrule
 A ``rainy hour'' has at least 0.25\,mm of rain in this hour or the hour before &
 0.25\,mm is the smallest amount NOAA counts as real rain. Trips drop most when it rained in the hour
-before (members $-28\%$, casual $-35\%$) or in the current hour ($-13\%$, $-12\%$). After that the
-effect fades. So these two hours capture most of it. & Count even tiny amounts (``trace'') as rain \\
+before (members $-28\%$, casual $-35\%$) or in the current hour ($-13\%$, $-12\%$). Later hours matter
+little. & Count even tiny amounts (``trace'') as rain \\
 A ``rain day'' has any rain & Tiny amounts (``trace'') count as dry. & Use 0.1\,in or 0.5\,in instead \\
 Commute hours: 7--10\,am and 4--8\,pm & These are members' weekday peaks (Figure~\ref{fig:hourly}). &
 Show each time block separately \\
 Short vs.\ long trips split at 2\,km & 63\% of trips are under 2\,km, so 2\,km is the whole number closest
-to the middle. An even split matters because some groups are small: casual riders on classic bikes in
-rainy commute hours took as few as 65 trips. & Split at 3\,km; use five distance groups (Sec.~\ref{sec:f4}) \\
+to the middle. Some groups are small: casual riders on classic bikes in rainy commute hours took as few
+as 65 trips. & Split at 3\,km; use five distance groups (Sec.~\ref{sec:f4}) \\
 Only stations open all 24 months & New and closed stations would mix with weather and trends. & Use all 2,290
 stations \\
 Temperature in 2\,\textdegree C steps, compared with 20--22\,\textdegree C & Same as Zheng et al.\ (2025).
@@ -217,19 +207,18 @@ Uncertainty is computed by day & All trips on one day share the same weather. & 
 \headline{In the cold, e-bikes lose 6--7 points fewer trips than classic bikes. On very hot days, they
 gain about 6 points more. Both match Zheng et al.\ (2025).}
 
-Figure~\ref{fig:temp}A shows daily trips at each temperature, compared with a 20--22\,\textdegree C day.
-Below 0\,\textdegree C, classic trips drop 60\% and e-bike trips 54\%. At 0--2\,\textdegree C, they drop
-51\% and 43\%. The gap of 6--7 points is close to the 7.7 points in the 2023 study.
+Figure~\ref{fig:temp}A compares daily trips at each temperature with a 20--22\,\textdegree C day. Below
+0\,\textdegree C, classic trips drop 60\% and e-bike trips 54\%. At 0--2\,\textdegree C, they drop 51\%
+and 43\%. The gap of 6--7 points is close to the 7.7 points in the 2023 study.
 
 Figure~\ref{fig:temp}B compares the two bike types on the same day. At 0--2\,\textdegree C, e-bikes do
-19\% better [13, 26]. At 30--32\,\textdegree C, they do 5.6\% better [$-0.3$, 11.9], the same as the 2023
-study. This last range includes zero, but it narrows to [2.2, 8.6] when we also control for monthly
-changes in the e-bike fleet.
+19\% better [13, 26]. At 30--32\,\textdegree C, they do 5.6\% better [$-0.3$, 11.9], as in 2023. This
+range includes zero, but it narrows to [2.2, 8.6] when we control for monthly changes in the e-bike
+fleet.
 
-One result differs from 2023. Hot days in 2024--25 do not reduce riding. Classic trips stay flat and
-e-bike trips rise 9.5\%. So in the heat, e-bikes do not lose less, they gain more. The e-bike advantage
-also is not limited to extreme cold. E-bikes lose 5--9 points fewer trips at every temperature below
-18\,\textdegree C.
+One result differs from 2023: hot days no longer reduce riding. Classic trips stay flat and e-bike trips
+rise 9.5\%. Also, the e-bike advantage is not limited to extreme cold. E-bikes lose 5--9 points fewer
+trips at every temperature below 18\,\textdegree C.
 
 \begin{figure}[h]
 \centering
@@ -243,22 +232,20 @@ classic on the same day. Orange: the 2023 estimate of Zheng et al.\ (2025).}
 \headline{E-bikes soften rain for both rider types. Casual riders cut more trips than members, but not
 on commute trips.}
 
-\textbf{Rain days.} A rain day cuts member trips by 17\% on classic bikes and 14\% on e-bikes. It cuts
-casual trips by 25\% on classic bikes and 20\% on e-bikes. On the same day, e-bikes do 4.1\% better
-[1.8, 6.5] than classic bikes for members, and 7.3\% better [2.3, 12.5] for casual riders. The rider
-type makes a bigger difference than the bike type.
+\textbf{Rain days.} A rain day cuts members' trips by 17\% on classic bikes and 14\% on e-bikes. It cuts
+casual riders' trips by 25\% and 20\%. On the same day, e-bikes do 4.1\% better [1.8, 6.5] for members
+and 7.3\% better [2.3, 12.5] for casual riders. Rider type matters more than bike type.
 
 \textbf{Is it the rider or the trip?} Casual riders take more weekend and night trips, which are easy to
-skip. So we compare the two rider types within the same type of trip, using hourly data
+skip. So we compare the two rider types on the same type of trip, using hourly data
 (Figure~\ref{fig:context}B). In rainy hours, members cut 24.1\% of trips and casual riders 29.7\%, a gap
-of 5.6 points. But on the four types of commute trips, the two groups are the same (differences of
-0.4 to 1.5\%, none significant). The gap appears only at midday, at night, on weekends and on round
-trips, where casual riders drop a further 4.5\% to 12.7\%.
+of 5.6 points. On the four types of commute trips, the two groups behave the same (differences of 0.4
+to 1.5\%, none significant). The gap appears only at midday, at night, on weekends and on round trips.
+There, casual riders drop a further 4.5\% to 12.7\%.
 
-How much of the 5.6-point gap comes from \emph{when} casual riders ride? If casual riders had members'
-mix of trips, the gap would shrink by 1.9 to 2.4 points. So the trip mix explains 33--44\% of the gap.
-The rest comes from casual riders reacting more strongly on the same kind of trip. (This method follows
-Oaxaca, 1973, and Blinder, 1973.)
+If casual riders had members' mix of trips, the gap would shrink by 1.9 to 2.4 points (Oaxaca, 1973;
+Blinder, 1973). So the trip mix explains 33--44\% of the gap. The rest is casual riders reacting more
+strongly on the same kind of trip.
 
 \textbf{Is it just that e-bikes are easier to find?} We keep only station-days where both bike types were
 taken at least five times, so both were clearly available. This keeps 93\% of trips. The e-bike advantage
@@ -276,31 +263,26 @@ B: rainy vs.\ dry hours on the same day, by type of trip. Right side: casual min
 \headline{Rain cuts 18\% of members' classic commute trips but 32\% of their leisure trips. In every
 group, e-bikes remove about 15\% of the cut.}
 
-Before running this test, we wrote down three predictions:
+We split trips by rider type, trip type and bike type (32 groups). For each group, we compare rainy and
+dry hours on the same day (Figure~\ref{fig:purpose}). We expected two things:
 \begin{enumerate}
 \item Commuters cannot skip their trip, so in rain they should switch to e-bikes. The e-bike advantage
 should be largest on commutes.
-\item Trips that can be skipped should be more sensitive to effort.
 \item If rider type matters only through trip purpose, casual riders and members should react the same
 way on the same type of trip and the same bike.
 \end{enumerate}
 
-We split trips by rider type, trip type and bike type (32 groups) and compare rainy and dry hours on the
-same day for each group (Figure~\ref{fig:purpose}).
+\textbf{The first is wrong.} For members, the e-bike advantage is \emph{smallest} on commutes: 3.1\%
+[1.4, 4.9], against 6.6\% on leisure trips and 6.5\% at midday or night. The penalty ratio shows why. It
+is 0.85 on commutes, 0.84 on leisure trips and 0.84 at midday or night. E-bikes remove the same share
+everywhere. The advantage looks small on commutes only because rain cuts fewer commute trips.
 
-\textbf{Prediction 1 fails.} For members, the e-bike advantage is \emph{smallest} on commutes: 3.1\%
-[1.4, 4.9], against 6.6\% on leisure trips and 6.5\% at midday or night. The penalty ratio shows why.
-E-bikes keep 0.85 of the rain cut on commutes, 0.84 on leisure trips, and 0.84 at midday or night. The
-share is the same. The advantage looks small on commutes only because rain cuts fewer commute trips to
-begin with.
+\textbf{The second holds.} On the same type of trip, casual riders' e-bike advantage matches members'
+(differences of $-1.6$, $-1.2$ and $+0.7$ points, none significant).
 
-\textbf{Prediction 3 holds.} On the same type of trip, the e-bike advantage of casual riders matches that
-of members (differences of $-1.6$, $-1.2$ and $+0.7$ points, none significant).
-
-In short, trip purpose decides how many trips rain cuts. The bike type then removes about the same share
-of that cut. This also explains an earlier result. In daily data, casual riders seemed to gain more from
-e-bikes on weekdays. Within the same day, the difference disappears ($-0.8$ points [$-2.7$, 1.2]).
-Casual riders lose more trips, so the same 15\% looks like more percentage points.
+This also explains an earlier result. In daily data, casual riders seemed to gain more from e-bikes on
+weekdays. Within the same day, the difference disappears ($-0.8$ points [$-2.7$, 1.2]). Casual riders
+lose more trips, so the same 15\% looks like more points.
 
 \begin{figure}[h]
 \centering
@@ -311,20 +293,18 @@ B: penalty ratio (e-bike effect divided by classic effect). 1 means e-bikes do n
 \end{figure}
 
 \subsection{Distance: e-bikes help more on long trips in heat, less in rain and cold}\label{sec:f4}
-\headline{In rain and cold, the e-bike advantage gets smaller as trips get longer. In heat, it gets
-bigger. Long trips are not just a different type of trip: holding trip type fixed gives nearly the same
-result.}
+\headline{In rain and cold, the e-bike advantage shrinks as trips get longer. In heat, it grows. This
+is not just because long trips are a different type of trip.}
 
-If e-bikes help because they save effort, they should help most on long trips. We test this with five
-distance groups (Figure~\ref{fig:distance}). In each group, we compare e-bike and classic trips of the
-same length on the same day.
+If e-bikes help by saving effort, they should help most on long trips. We test this with five distance
+groups. In each group, we compare e-bike and classic trips of the same length on the same day
+(Figure~\ref{fig:distance}).
 
 \textbf{Heat fits the effort idea. Rain and cold do not.} For members on very hot days
-($\geq$32\,\textdegree C), the e-bike advantage grows from 2.1\% on trips under 1\,km to 13.3\% on trips
-over 5\,km. In rain, it shrinks from 7.3\% to 2.6\%. On cold days (0--2\,\textdegree C), it shrinks from
-36.8\% to about zero. The curve moves in the same direction at every step, so the result does not depend
-on where we draw the lines. For casual riders, the rain curve is flat (8.9\% to 7.3\%). Rain also makes
-trips a little shorter: members' trips are 2--3.5\% shorter on rain days.
+($\geq$32\,\textdegree C), the e-bike advantage grows from 2.1\% under 1\,km to 13.3\% over 5\,km. In
+rain, it shrinks from 7.3\% to 2.6\%. On cold days (0--2\,\textdegree C), it shrinks from 36.8\% to about
+zero. Each curve moves the same way at every step, so the cut-offs do not matter. For casual riders, the
+rain curve is flat (8.9\% to 7.3\%). Rain also makes members' trips 2--3.5\% shorter.
 
 \begin{figure}[h]
 \centering
@@ -335,24 +315,20 @@ used in Checkpoint 3 and in Appendix Table~\ref{tab:stress}.}
 \label{fig:distance}
 \end{figure}
 
-\textbf{Is it the distance or the trip type?} Long trips are more often commutes, and commutes have the
-smallest e-bike advantage (Section~\ref{sec:f3}). So the shrinking curve in rain might come from
-\emph{which} trips are long, not from distance itself. We check this with the hourly model of
-Section~\ref{sec:f3}, now with all five distance groups (Figure~\ref{fig:fixedmix},
-Table~\ref{tab:distance}). It compares rainy and dry hours on the same day, so its numbers differ a
-little from the daily ones above.
+\textbf{Is it the distance or the trip type?} Long trips are more often commutes, which have the
+smallest e-bike advantage (Section~\ref{sec:f3}). So the rain curve might reflect \emph{which} trips are
+long, not distance itself. We test this with the hourly model of Section~\ref{sec:f3} and the same five
+groups (Figure~\ref{fig:fixedmix}, Table~\ref{tab:distance}). Its numbers differ a little from the daily
+ones above.
 \begin{itemize}
-\item \emph{Same trip mix.} We give every distance group the same mix of trip types, so the groups
-differ only in distance. For members, the e-bike advantage still falls from 9.6\% under 1\,km to 3.6\%
-over 5\,km. The drop is 5.4\% [2.2, 8.6], against 6.5\% [3.6, 9.2] when each group keeps its own mix.
-Trip mix explains only about 1 point of it.
-\item \emph{Within each purpose group.} The advantage also falls inside each group: by 8.7\% on leisure
-trips and 5.6\% at midday or night. On commutes it falls by 3.8\%, but the range [$-9.7$, 2.3]
-includes zero.
+\item \emph{Same trip mix.} We give every distance group the same mix of trip types. For members, the
+advantage still falls from 9.6\% under 1\,km to 3.6\% over 5\,km. The drop is 5.4\% [2.2, 8.6], against
+6.5\% [3.6, 9.2] without this control. Trip mix explains only about 1 point.
+\item \emph{Within each purpose group.} The advantage falls by 8.7\% on leisure trips and 5.6\% at
+midday or night. On commutes it falls by 3.8\%, but the range [$-9.7$, 2.3] includes zero.
 \end{itemize}
-Most of the drop comes between the first two groups (under 1\,km and 1--2\,km). After that the curve is
-flatter and less even. The penalty ratio rises from 0.69 under 1\,km to 0.92 over 5\,km (same trip mix).
-So e-bikes remove the same share across trip purposes, but not across distances.
+Most of the drop is between the first two groups (under 1\,km and 1--2\,km). The penalty ratio rises
+from 0.69 to 0.92. So e-bikes remove the same share across trip purposes, but not across distances.
 
 \begin{figure}[h]
 \centering
@@ -388,22 +364,23 @@ All, each group's own mix & +10.0 & +6.0 & +5.2 & +5.0 & +2.9 & $-6.5$ [$-9.2$, 
 \emph{Availability}: on short trips people take whatever bike is there, and in quiet rainy hours that is
 more often an e-bike. \emph{Price}: e-bikes are charged by the minute, and rain slows riders down, so a
 long e-bike trip costs more in rain. Also, holding the trip mix fixed does not hold the route fixed.
+
 The result holds for members in other settings (Appendix Table~\ref{tab:stress}). For casual riders it
-is not stable. Few of them take a classic bike over 5\,km in the rain, and in that group the
-advantage jumps to 13.6\% [6.2, 21.5]. So we base this finding on members.
+is not stable. Few of them take a classic bike over 5\,km in the rain, and in that group the advantage
+jumps to 13.6\% [6.2, 21.5]. So we base this finding on members.
 
 \subsection{More e-bikes have not made the system less sensitive to rain}\label{sec:f5}
 \headline{E-bikes are less sensitive to rain, but the system as a whole is not. The rise in e-bikes
 lowered the rain effect by only 0.15 points.}
 
-The rain effect for the whole system is an average of the two bike types, weighted by their share of
-trips (Table~\ref{tab:decomp}). From 2024 to 2025 it barely moved: $-15.8\%$ to $-16.2\%$. The e-bike
-share rose 4.4 points, which on its own lowered the rain effect by 0.15 points [0.11, 0.19]. Changes
-within each bike type moved it by $-0.5$ points [$-5.0$, 3.9], which is not different from zero.
+The system's rain effect is an average of the two bike types, weighted by their share of trips
+(Table~\ref{tab:decomp}). From 2024 to 2025 it barely moved: $-15.8\%$ to $-16.2\%$. The e-bike share
+rose 4.4 points, which on its own lowered the rain effect by 0.15 points [0.11, 0.19]. Changes within
+each bike type moved it by $-0.5$ points [$-5.0$, 3.9], which is not different from zero.
 
 The reason is simple arithmetic. The two bike types differ by about 3 points in their rain effect. So
 each extra point of e-bike share lowers the system's rain effect by only about 0.03 points. This is far
-too small to see in our data.
+too small to see.
 
 \begin{table}[h]
 \centering\small
@@ -425,11 +402,11 @@ Change within each bike type & \multicolumn{2}{c}{$-0.5$ [$-5.0$, 3.9]} \\
 % =====================================================================================================
 \section{Discussion, limitations and future work}\label{sec:discussion}
 
-Our results point to two separate steps. First, trip purpose decides how many trips rain cuts. People
-keep their commutes and skip trips they do not need. This, more than who the rider is, explains why
-casual riders are more sensitive to rain. Second, e-bikes remove about the same share of that cut for
-every purpose. Saving effort explains why e-bikes help more on long trips in the heat, but not why they
-help less on long trips in rain and cold.
+Our results point to two steps. First, trip purpose decides how many trips rain cuts. People keep their
+commutes and skip trips they do not need. This, more than who the rider is, explains why casual riders
+are more sensitive to rain. Second, e-bikes remove about the same share of that cut for every purpose.
+Saving effort explains why e-bikes help more on long trips in heat. It does not explain why they help
+less on long trips in rain and cold.
 
 \textbf{Limitations.}
 \begin{itemize}
